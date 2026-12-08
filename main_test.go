@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -168,7 +169,7 @@ func TestExecutarSetupEFluxoCompletoEmDisco(t *testing.T) {
 		if info.Size() == 0 {
 			t.Errorf("arquivo %s está vazio", item.caminho)
 		}
-		if item.chavePrivada && info.Mode().Perm() != 0600 {
+		if runtime.GOOS != "windows" && item.chavePrivada && info.Mode().Perm() != 0600 {
 			t.Errorf("permissão de %s deveria ser 0600, obtido %o", item.caminho, info.Mode().Perm())
 		}
 	}

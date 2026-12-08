@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -487,8 +488,10 @@ func TestPersistenciaPEMECertificado(t *testing.T) {
 	if err != nil {
 		t.Fatalf("erro ao inspecionar arquivo de chave privada: %v", err)
 	}
-	if perm := info.Mode().Perm(); perm != 0600 {
-		t.Errorf("permissão da chave privada incorreta: obtido %o, esperado 0600", perm)
+	if runtime.GOOS != "windows" {
+		if perm := info.Mode().Perm(); perm != 0600 {
+			t.Errorf("permissão da chave privada incorreta: obtido %o, esperado 0600", perm)
+		}
 	}
 	privCarregada, err := carregarChavePrivada(caminhoPriv)
 	if err != nil {
