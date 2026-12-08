@@ -59,6 +59,14 @@ Use o menu numérico para testar ao vivo:
 
 ---
 
+## Demonstração
+
+| Cliente Seguro — Alice (`go run . alice`) | Servidor Receptor — Bob (`go run . bob`) |
+| :---: | :---: |
+| ![Terminal de Alice enviando mensagem criptografada](prints/alice.png) | ![Terminal de Bob auditando e decifrando a mensagem](prints/bob.png) |
+
+---
+
 ## Executar Testes Automatizados
 
 ```bash
