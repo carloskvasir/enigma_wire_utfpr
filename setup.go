@@ -43,7 +43,7 @@ func executarSetup() error {
 	if err != nil {
 		return fmt.Errorf("erro ao gerar chaves de Alice: %w", err)
 	}
-	aliceCert, err := emitirCertificado("Alice", "alice@alunos.utfpr.edu.br", &alicePriv.PublicKey, caPriv)
+	aliceCert, err := emitirCertificado("Alice", "alice@kvasir.dev", &alicePriv.PublicKey, caPriv)
 	if err != nil {
 		return fmt.Errorf("erro ao emitir certificado de Alice: %w", err)
 	}
@@ -62,7 +62,7 @@ func executarSetup() error {
 	if err != nil {
 		return fmt.Errorf("erro ao gerar chaves de Bob: %w", err)
 	}
-	bobCert, err := emitirCertificado("Bob", "bob@alunos.utfpr.edu.br", &bobPriv.PublicKey, caPriv)
+	bobCert, err := emitirCertificado("Bob", "bob@kvasir.dev", &bobPriv.PublicKey, caPriv)
 	if err != nil {
 		return fmt.Errorf("erro ao emitir certificado de Bob: %w", err)
 	}

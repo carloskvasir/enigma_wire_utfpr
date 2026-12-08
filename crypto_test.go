@@ -62,12 +62,12 @@ func criarCenarioPKI(t *testing.T) cenarioPKI {
 			return
 		}
 
-		aliceCert, err := emitirCertificado("Alice", "alice@alunos.utfpr.edu.br", &alicePriv.PublicKey, caPriv)
+		aliceCert, err := emitirCertificado("Alice", "alice@kvasir.dev", &alicePriv.PublicKey, caPriv)
 		if err != nil {
 			errPKICompartilhado = err
 			return
 		}
-		bobCert, err := emitirCertificado("Bob", "bob@alunos.utfpr.edu.br", &bobPriv.PublicKey, caPriv)
+		bobCert, err := emitirCertificado("Bob", "bob@kvasir.dev", &bobPriv.PublicKey, caPriv)
 		if err != nil {
 			errPKICompartilhado = err
 			return
@@ -115,8 +115,8 @@ func TestFluxoValido(t *testing.T) {
 	if res.Remetente != "Alice" {
 		t.Errorf("remetente incorreto: obtido %q, esperado %q", res.Remetente, "Alice")
 	}
-	if res.Email != "alice@alunos.utfpr.edu.br" {
-		t.Errorf("email incorreto: obtido %q, esperado %q", res.Email, "alice@alunos.utfpr.edu.br")
+	if res.Email != "alice@kvasir.dev" {
+		t.Errorf("email incorreto: obtido %q, esperado %q", res.Email, "alice@kvasir.dev")
 	}
 	if res.EtapaErro != "" {
 		t.Errorf("etapa de erro deveria estar vazia no fluxo válido, mas obtido %q", res.EtapaErro)
@@ -191,7 +191,7 @@ func TestUnicidadeChaveENoncePorSessao(t *testing.T) {
 func TestAdulteracaoCertificado(t *testing.T) {
 	pki := criarCenarioPKI(t)
 
-	certCAFalsa, err := emitirCertificado("Alice", "alice@alunos.utfpr.edu.br", &pki.alicePriv.PublicKey, pki.caFalsaPriv)
+	certCAFalsa, err := emitirCertificado("Alice", "alice@kvasir.dev", &pki.alicePriv.PublicKey, pki.caFalsaPriv)
 	if err != nil {
 		t.Fatalf("erro ao emitir certificado por CA falsa: %v", err)
 	}
