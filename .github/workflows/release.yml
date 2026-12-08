@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Run go vet and tests
+        run: |
+          go vet ./...
+          go test -v -race -count=1 ./...
+
+      - name: Cross-compile Linux and Windows binaries
+        shell: bash
+        run: |
+          mkdir -p dist
+          TAG="${GITHUB_REF_NAME}"
+
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o "dist/enigma_wire_utfpr-${TAG}-linux-amd64" .
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o "dist/enigma_wire_utfpr-${TAG}-linux-arm64" .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o "dist/enigma_wire_utfpr-${TAG}-windows-amd64.exe" .
+          CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o "dist/enigma_wire_utfpr-${TAG}-windows-arm64.exe" .
+
+          cd dist
+          sha256sum enigma_wire_utfpr-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "Enigma Wire UTFPR ${GITHUB_REF_NAME}" \
+            --generate-notes
