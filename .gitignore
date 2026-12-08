@@ -1,0 +1,28 @@
+# Chaves privadas, certificados gerados e especificação local
+pki/
+*.pem
+AGENTS.md
+
+# Binários compilados do Go
+enigma_wire_utfpr
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Artefatos de teste e cobertura do Go
+*.test
+*.out
+coverage.html
+coverage.txt
+
+# Variáveis de ambiente e arquivos temporários de editores/SO
+.env
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
