@@ -16,6 +16,8 @@ O projeto simula a comunicação criptografada de ponta a ponta entre **Alice** 
 | **Confidencialidade & Integridade** | `AES-256-GCM` com chave de sessão aleatória (32 bytes) e nonce único | Cifra o conteúdo da mensagem e gera tag de autenticação contra adulteração |
 | **Troca Segura de Chave** | `RSA-2048 OAEP (SHA-256)` | Protege a chave simétrica AES-256 durante o trânsito usando a chave pública de Bob |
 
+> 📖 Explicação detalhada de cada técnica, com diagramas do fluxo: [**FUNDAMENTACAO.md**](FUNDAMENTACAO.md)
+
 ---
 
 ## Estrutura de Arquivos
