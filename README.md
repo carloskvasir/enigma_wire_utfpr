@@ -25,7 +25,8 @@ O projeto simula a comunicação criptografada de ponta a ponta entre **Alice** 
 - `setup.go` — Comando `setup`: inicializa a CA Raiz e gera as chaves e certificados JSON em `./pki/`.
 - `ui.go` — Formatação ANSI para terminal (cores, caixas Unicode, badges `✔` e `✖`).
 - `main.go` — CLI com os modos `setup`, `bob` (servidor HTTP `:8080`) e `alice` (cliente interativo com simulações MITM).
-- `crypto_test.go` — Testes unitários cobrindo o fluxo legítimo e os cenários de adulteração.
+- `crypto_test.go` — Testes unitários cobrindo o fluxo legítimo, unicidade de sessão, persistência PEM/JSON e todos os cenários de adulteração.
+- `main_test.go` — Testes de integração HTTP do servidor Bob (`httptest`), execução do `setup` em disco e funções auxiliares.
 
 ---
 
@@ -58,8 +59,18 @@ Use o menu numérico para testar ao vivo:
 
 ---
 
-## Executar Testes Unitários
+## Executar Testes Automatizados
 
 ```bash
-go test -v ./...
+go test -v -race -cover ./...
 ```
+
+---
+
+## Autor
+
+**Carlos Kvasir**  
+UTFPR — Campus Dois Vizinhos (`SA28S - Segurança e Auditoria em Sistemas`)
+
+- **LinkedIn:** [linkedin.com/in/carloskvasir](https://www.linkedin.com/in/carloskvasir)
+- **GitHub:** [github.com/carloskvasir](https://github.com/carloskvasir)
